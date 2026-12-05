@@ -6,6 +6,11 @@ Assumes Xcode 27 command-line tools (`xcode-select -p` points at Xcode); checked
 
 Apple docs: [Xcode](https://developer.apple.com/documentation/xcode) · [Information property list](https://developer.apple.com/documentation/bundleresources/information-property-list) · [TN3192: UIRequiresFullScreen](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key) · [Xcode 27.2 release notes](https://developer.apple.com/documentation/xcode-release-notes/xcode-27_2-release-notes)
 
+## Contents
+1. Launch arguments · 2. Environment variables · 3. Useful Info.plist keys · 4. simctl recipes · 5. Memory: vmmap, leaks, heap, footprint, memgraphs · 6. plutil (and PlistBuddy) · 7. Scheme configuration tips · 8. Development assets and preview content
+
+Open only the section you need (search for its heading).
+
 ## 1. Launch arguments
 
 Set in Edit Scheme > Run > Arguments > "Arguments Passed On Launch" (one per line, leading dash) or via `xcrun simctl launch booted com.example.MyApp -Key value`.

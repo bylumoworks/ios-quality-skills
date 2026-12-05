@@ -1,6 +1,6 @@
 {
   "name": "ios-quality",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Build, review and verify native iOS and iPadOS apps in SwiftUI and UIKit: accessibility, native design, UX states, Apple framework gotchas and Xcode verification, with audit, fix, stress-test, migration and on-device diagnosis commands.",
   "author": {
     "name": "Lumo Works"

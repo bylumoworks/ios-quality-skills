@@ -20,6 +20,11 @@ Release notes: [iOS 27](https://developer.apple.com/documentation/ios-ipados-rel
 
 ---
 
+## Contents
+1. Hard requirements and build breakers (read first) · 2. SwiftUI · 3. UIKit · 4. Liquid Glass and design · 5. Accessibility · 6. App Intents, Siri, Apple Intelligence, Foundation Models · 7. WidgetKit, Live Activities, Controls · 8. StoreKit · 9. Other frameworks and deprecations · 10. Swift 6.3 (Mar 2026) and 6.4 (Sep 2026, ships in Xcode 27) · 11. Xcode 27 tooling · Changed since iOS 26 (advice that is now wrong)
+
+Open only the section you need (search for its heading).
+
 ## 1. Hard requirements and build breakers (read first)
 
 | Item | Applies | What to do |

@@ -10,6 +10,8 @@ Apple docs: [HIG: Patterns](https://developer.apple.com/design/human-interface-g
 [SwiftUI](https://developer.apple.com/documentation/swiftui) · [MetricKit](https://developer.apple.com/documentation/metrickit) ·
 [iOS 27 release notes](https://developer.apple.com/documentation/ios-ipados-release-notes/ios-ipados-27-release-notes)
 
+Start with the review checklist; open other sections only when a checklist item or the task points there (search for the heading).
+
 ## Contents
 1 Review checklist · 2 Onboarding · 3 Launch time & performance · 4 Loading, empty & error states · 5 Search ·
 6 State restoration · 7 Navigation transitions & sheets · 8 Localization · 9 Micro-animations & haptics ·
@@ -44,6 +46,8 @@ Apple docs: [HIG: Patterns](https://developer.apple.com/design/human-interface-g
 - [ ] Tested with Double-Length and Right-to-Left pseudolanguages and max Dynamic Type (AX5).
 - [ ] Text uses Dynamic Type styles, wraps instead of truncating; screens scroll at AX sizes.
 - [ ] Text fields set `textContentType`, keyboard type and submit label.
+- [ ] Forms that are filled repeatedly (a new set, a new entry) open with focus in the first field (`@FocusState` set in `.task`, not on edits of existing items). Number and decimal pads have no Return key: add a keyboard toolbar with Next and Done.
+- [ ] A rejected save shows its message next to the field it's about, scrolls it above the keyboard, moves focus to that field and announces it to VoiceOver; the user's input stays. A message appended at the end of a long form is invisible at large text sizes.
 - [ ] SF Symbols sized via font, not `.frame`; rendering mode chosen deliberately.
 #### Feedback
 - [ ] Haptics only on meaningful outcomes (`.sensoryFeedback`), not on every tap.

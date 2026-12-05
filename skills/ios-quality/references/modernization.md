@@ -16,6 +16,11 @@ Apple docs: [SwiftUI](https://developer.apple.com/documentation/swiftui) · [UIK
 Wording: "deprecated" means the SDK marks it deprecated at a real version; "slated for deprecation" means the header says `deprecated: 100000.0` / `API_TO_BE_DEPRECATED` (replacement exists, no warning yet at a fixed version).
 
 ## Contents
+Contents · 1. SwiftUI state and data flow · 2. SwiftUI views and modifiers · 3. Navigation and presentation · 4. Concurrency · 5. Accessibility and text · 6. Feedback, empty states, commerce · 7. UIKit · 8. Project, tooling, testing
+
+Open only the section you need (search for its heading).
+
+## Contents
 1. SwiftUI state and data flow
 2. SwiftUI views and modifiers
 3. Navigation and presentation

@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "ios-quality",
-      "version": "0.9.0",
+      "version": "0.10.0",
       "source": "./",
       "description": "Build, review and verify native iOS and iPadOS apps in SwiftUI and UIKit, with audit, fix, stress-test, migration and on-device diagnosis commands.",
       "author": {

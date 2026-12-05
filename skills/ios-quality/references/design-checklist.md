@@ -9,6 +9,11 @@ Apple docs: [Human Interface Guidelines](https://developer.apple.com/design/huma
 [HIG: Materials](https://developer.apple.com/design/human-interface-guidelines/materials) ·
 [TN3192 (UIRequiresFullScreen)](https://developer.apple.com/documentation/technotes/tn3192-migrating-your-app-from-the-deprecated-uirequiresfullscreen-key)
 
+## Contents
+Navigation · Bars · Modality · Feedback and reinforcement · Color · Copy · Gestures · Device and iPad · Foldable iPhone (iPhone Duo) · App voice (5 lines)
+
+Open only the section you need (search for its heading).
+
 ## Navigation
 - DO pick structure from content: one main content type -> hierarchical (`NavigationStack` push/pop); several peer
   areas -> flat (`TabView`); immersive/game -> content-driven. Combining (a stack per tab) is normal.

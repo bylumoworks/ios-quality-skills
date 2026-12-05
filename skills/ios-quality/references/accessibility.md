@@ -4,6 +4,8 @@ Treat accessibility as part of "done" for every screen. The goal is not to tick 
 
 Apple docs: [HIG: Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility) · [Accessibility framework](https://developer.apple.com/documentation/accessibility) · [HIG: VoiceOver](https://developer.apple.com/design/human-interface-guidelines/voiceover) · [XCTest](https://developer.apple.com/documentation/xctest)
 
+Start with the review checklist; open other sections only when a checklist item or the task points there (search for the heading).
+
 ## Table of contents
 1. Review checklist
 2. VoiceOver basics: label, value, hint, traits
@@ -43,6 +45,7 @@ Run this against a screen. Every item should be checkable from the code or one p
 
 **Feedback**
 - [ ] Transient results (saved, sent, error, loading done) are announced, or focus moves to them.
+- [ ] Time-based events the user waits for (a timer or countdown ending, a download finishing) are announced, not only signalled by a haptic or a title change.
 - [ ] After a big context change (new step, error banner, content swap) VoiceOver focus lands somewhere sensible.
 
 **Dynamic Type**
@@ -51,7 +54,8 @@ Run this against a screen. Every item should be checkable from the code or one p
 - [ ] Text never truncates at AX sizes on essential content: no `lineLimit(1)` on body copy, and UIKit labels use `numberOfLines = 0`.
 - [ ] Horizontal rows switch to vertical at accessibility sizes. Long content sits in a `ScrollView`.
 - [ ] Any `dynamicTypeSize` cap is justified and generous (cap at `.accessibility2`/`3` at the lowest, never at `.large`).
-- [ ] Bars and controls that cannot grow offer the Large Content Viewer.
+- [ ] Bars and controls that cannot grow offer the Large Content Viewer. Navigation-bar and toolbar items staying a fixed size at accessibility sizes is the system convention, not a defect; don't scale them.
+- [ ] Layouts that switch at accessibility sizes (a toolbar button moved into the content, `ViewThatFits`) are re-checked for contrast and reachability: a `.borderedProminent` button on a light custom tint renders a white label (fix with an explicit dark `foregroundStyle`), and a pinned bottom bar can cover the content it relates to. Verify with a screenshot at AX5 and `performAccessibilityAudit(for: .contrast)`.
 
 **Preferences**
 - [ ] Reduce Motion: no essential info carried only by animation, and large or parallax or auto-playing motion is swapped for a fade or nothing.

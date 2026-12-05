@@ -2,6 +2,8 @@
 
 Use this when something "works on my machine", works only when run from Xcode, shows up in previews but not on device, or when you need to turn a review finding into a reproducible check. Pair with `debugging-toolbox.md` for the individual commands.
 
+Open only the section for your problem (search for its heading); section 7 maps each kind of claim to the evidence that proves it.
+
 ## Contents
 1. State the observable result first
 2. Identify the build that owns the behavior

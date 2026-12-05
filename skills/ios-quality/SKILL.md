@@ -4,7 +4,7 @@ description: Version-aware playbook (checked against the iOS 27 SDK) for buildin
 license: MIT
 metadata:
   author: Lumo Works
-  version: "0.9.0"
+  version: "0.10.0"
   last_verified: "2026-12-05"
   os_version: iOS 27.2
   toolchain: Xcode 27.2
@@ -12,102 +12,80 @@ metadata:
 
 # iOS Quality
 
-A best-in-class iOS app is not just correct: it works for everyone (accessibility), behaves the way iOS users expect (native conventions), stays responsive and honest about what it is doing (UX), and uses the platform's own features instead of reinventing them (frameworks). This skill holds condensed, modernized rules for all four. Most of the value is in the references; this file tells you how to work and which reference to open.
+Rules for apps that work for everyone (accessibility), behave the way iOS users expect (native conventions), stay honest about what they're doing (UX) and use the platform instead of reinventing it (frameworks). This file says how to work; the references hold the detail. Open only what the task needs.
+
+## Fast lane: a single, well-specified bug
+
+If the task is one bug with a stated expected behavior in model, logic or persistence code (no layout, accessibility or system-integration question), **don't open any reference**. Reproduce it with a unit test that fails for the stated reason, make the smallest fix, keep any behavior the app explicitly promises, run the related test suite, and report: the cause in one sentence, every place the user saw the symptom, the test that failed before and passes now, and what wasn't run. A symptom that *shows* in a widget, Live Activity or notification still belongs here when the fix is in the shared model those surfaces read: assert their derived state in the same unit test. Leave the fast lane only if you must change view code or code inside another target — then route below.
 
 ## How to work
 
-0. **Know the mode.** A read-only audit, a design decision and an implementation are different jobs. Don't edit the project unless you were asked to change code; in an audit, report and propose. A read-only audit is static by default: building can run the project's own script phases, so only build when the user agrees, and then in a scratch copy without production credentials.
-
-1. **Anchor on the person's task.** Name the flow being built or reviewed as something a person finishes ("mark a recipe as favorite and find it again", "share a ticket with a friend"), not as a screen. Rules are judged against that task: what blocks it, what risks losing their work, what merely looks off.
-
-2. **Read the real path through the code.** The view, its model and action handlers, whoever presents it, and — for system integrations — every target the flow crosses (app, widget, extension, App Clip). Note the UI framework and the project's own conventions; follow them unless they cause a finding.
-
-3. **Check versions — two different limits, and the date this skill was written.**
-   - *Deployment target* (`IPHONEOS_DEPLOYMENT_TARGET`, or `platforms:` in `Package.swift`) decides which **runtime** APIs exist on users' devices. Gate newer APIs with `if #available` / `@available`.
-   - *Toolchain* (`xcodebuild -version`, `swift --version`, `xcrun --sdk iphoneos --show-sdk-version`, `swift-tools-version`, `SWIFT_VERSION`) decides what **compiles**. Newer language features (`@concurrent`, other Swift 6.2+ features) and APIs from a newer SDK fail to build on an older Xcode, and `#available` cannot help. If you can't determine the toolchain, don't use them in shared code — use the widely available alternative and mention the newer option in prose.
-   - This skill was last checked against **Xcode 27.2 / iOS 27.2 SDK / Swift 6.4 (December 2026)**. If the installed SDK is newer than that, assume some guidance is stale: read `references/whats-new-ios27.md` as the baseline and check Apple's release notes for the newer version before relying on "current" claims. Prefer what the installed SDK headers/swiftinterfaces say over this skill.
-
-4. **Open only the references the task needs:**
+1. **Know the mode.** Audit, design decision and implementation are different jobs. Don't edit unless asked to change code. A read-only audit is static by default: build only if the user agrees, in a scratch copy without production credentials.
+2. **Anchor on the person's task.** Name the flow as something a person finishes ("log a set and rest before the next"), not a screen. Judge every rule against it: what blocks it, what loses work, what merely looks off.
+3. **Read the real path** — the view, its model and handlers, whoever presents it, and every target a system integration crosses (app, widget, extension). Follow the project's conventions unless they cause a finding.
+4. **Check two version limits.** The *deployment target* decides which runtime APIs exist (gate with `if #available`). The *toolchain* (`xcodebuild -version`, `SWIFT_VERSION`) decides what compiles; `#available` can't help there. This skill was checked against **Xcode 27.2 / iOS 27.2 SDK / Swift 6.4 (December 2026)**; on a newer SDK, treat "current" claims as possibly stale and trust the installed headers.
+5. **Route — open only the matching reference, and inside a long one only the section you need** (each starts with a table of contents; search for the heading):
 
 | Task | Read |
 |---|---|
-| Build or review any screen | the core rules below, then the checklist sections of `references/accessibility.md` and `references/ux-patterns.md` |
-| Accessibility audit / VoiceOver, Dynamic Type, Voice Control, Switch Control, custom controls | `references/accessibility.md` |
-| Lists, loading/empty/error states, search, undo, menus, haptics, text, SF Symbols, sharing, paywalls, localization, keyboard/pointer, launch and scroll performance | `references/ux-patterns.md` (use its table of contents) |
-| Navigation structure, bars, Liquid Glass, sheets/modality, colors, copy, gestures, iPad layout | `references/design-checklist.md` |
-| Integrating an Apple framework | `references/frameworks/<topic>.md` — list below |
-| Adopting new SDK features, raising the deployment target, "is this still current?" | `references/whats-new-ios27.md`, then `references/modernization.md` |
-| Old code, tutorials, deprecation warnings | `references/modernization.md` and run `scripts/legacy-api-scan.sh` |
-| Works in Xcode but not from the Home Screen, widget missing from gallery, extension never returns, wrong scheme/target/entitlement, reproducing a bug | `references/verification.md` |
-| Simulator automation, launch arguments, plist keys, memory/launch debugging | `references/debugging-toolbox.md` |
-| Writing or fixing tests, flaky tests, XCTest → Swift Testing, UI tests, accessibility audits in tests, StoreKit tests | `references/testing.md` |
-| Slow, hanging or janky screens, launch time, memory leaks, Instruments/xctrace, signposts, MetricKit | `references/performance.md` |
-| Preparing an App Store submission: privacy manifest, purpose strings, account deletion, restore purchases, export compliance, metadata, review notes | `references/release-readiness.md` |
+| Build or review a screen | core rules below, then the checklist sections of `references/accessibility.md` and `references/ux-patterns.md` |
+| VoiceOver, Dynamic Type, Voice Control, contrast, custom controls | `references/accessibility.md` |
+| Loading/empty/error, forms and validation, search, undo, menus, haptics, localization, keyboard, drafts | `references/ux-patterns.md` |
+| Navigation, bars, Liquid Glass, sheets, colors, copy, iPad layout | `references/design-checklist.md` |
+| An Apple framework | `references/frameworks/<topic>.md` (list below) |
+| New SDK, deprecations, old code | `references/whats-new-ios27.md`, `references/modernization.md`, `scripts/legacy-api-scan.sh` |
+| Works in Xcode but not on device, wrong scheme/target/entitlement, reproducing a bug, which evidence proves a claim | `references/verification.md` |
+| simctl, launch arguments, plist keys, memory/launch debugging | `references/debugging-toolbox.md` |
+| Tests: XCTest → Swift Testing, UI tests, flaky tests, accessibility audits | `references/testing.md` |
+| Slow or janky screens, launch time, leaks, Instruments | `references/performance.md` |
+| App Store submission | `references/release-readiness.md` |
 
-Framework references: `swiftdata` (models, schema versions, migrations, sharing a store with extensions), `cloudkit` (incl. CKSyncEngine), `widgetkit`, `app-intents-shortcuts`, `notifications`, `spotlight`, `quick-actions`, `url-schemes-universal-links`, `share-action-extensions`, `multiple-windows-scenes`, `security-privacy`, `safari-services`, `maps`, `drag-and-drop`, `dark-mode-materials`, `low-power-and-thermal`, `live-photos`, `machine-learning`, `pencilkit`, `visionkit`, `app-clips`, `airprint-airdrop`. When a flow crosses areas (a refresh that also moves VoiceOver focus), read both.
+Frameworks: `swiftdata`, `cloudkit`, `widgetkit`, `app-intents-shortcuts`, `notifications`, `spotlight`, `quick-actions`, `url-schemes-universal-links`, `share-action-extensions`, `multiple-windows-scenes`, `security-privacy`, `safari-services`, `maps`, `drag-and-drop`, `dark-mode-materials`, `low-power-and-thermal`, `live-photos`, `machine-learning`, `pencilkit`, `visionkit`, `app-clips`, `airprint-airdrop`.
 
-5. **Do the work in the shape asked for.**
-   - *Review:* group findings by severity — **blocks the task or loses work** (control unreachable with VoiceOver, text clipped at large sizes, gesture-only action, crash, silent data loss), **feels non-native** (custom bar fighting the system, chevron on a modal row), **modernize** (legacy API with a drop-in replacement). For each: file:line, who hits it (e.g. "VoiceOver users", "anyone offline"), how to reproduce, the concrete fix. Mark a pure preference as a design choice, not a defect.
-   - *Build or fix:* make the change through the existing entry points and data model; apply the core rules while writing — far cheaper than auditing afterward. Prefer the smallest durable repair that keeps the project's conventions; don't rewrite working code just to adopt a newer API inside a bug fix — list modernization separately. Don't add features nobody asked for; list them as suggestions instead.
-   - *Design question:* compare options against the person's task and give a concrete scenario that would settle it.
-   - *Audit-and-fix passes on a real app:* rank by harm × reach — a lost draft on four editors outweighs a polish issue on one screen.
+6. **Do the work in the shape asked for.**
+   - *Review:* group by severity — **blocks the task or loses work**, **feels non-native**, **modernize**. Each finding: file:line, who hits it, how to reproduce, the fix. Mark preferences as design choices.
+   - *Audit-and-fix:* rank by harm × reach. The step repeated most (saving an item, the primary button) outranks a rare edge case; a control that is invisible or silent to a whole group (large text, VoiceOver) outranks polish. Before calling something a defect, check it isn't an intentional system convention (see "Not defects" below).
+   - *Build or fix:* smallest durable change through the existing entry points; don't rewrite working code or add unrequested features — list them as suggestions.
+   - Habits that decided real-app comparisons: **fix the pattern** (grep for every occurrence of the defective pattern, fix those you can show share it); **carry everything over** when replacing a component (modifiers, focus, keyboard, identifiers used by UI tests); **read your own screenshots** and report any defect they show.
+7. **Reproduce first, then verify where the risk is.** Show the failure before the fix and the same steps passing after. Tie each claim to evidence that tests it (a unit test proves logic, a screenshot proves layout, not VoiceOver). Levels: *light* (read, typecheck, run the relevant unit test) for non-visual changes; *targeted* (+ one simulator run at default and the largest accessibility size, and a lasting UI test for each changed interaction where the project has UI tests) for UI/accessibility changes; *full* (wider suites, edge variations) for migrations, shared components, lost-work or security fixes. After editing tests, finish with one run of every touched test class and report that run, not a sum of partial runs; if a failure looks unrelated, show it on the original build. Read logs as summaries; open full logs only on failure. Never describe an unrun check as passed.
+8. **Report for a non-specialist.** Per fix: *What changed for the user*, *How it was checked*, *Still open*. Don't let one passing check sound like a verdict on the whole app.
 
-   Three habits that decide whether a fix actually helps (each was the deciding factor in a real-app comparison):
-   - **Look for the pattern, fix what is shown to share the bug.** When a defect comes from a pattern — a sheet with no unsaved-draft guard, a hand-rolled search field, raw `error.localizedDescription` in UI, a one-tap destructive menu item — search for every other occurrence (grep the modifier, type or call). Fix the ones you can show carry the same defect; list the uncertain ones with their location and why (the same call can be a deliberate choice elsewhere, e.g. an older-OS path or a different target). Fixing one of four affected screens leaves three quarters of the harm.
-   - **Carry over everything when replacing a component.** Before swapping a custom view for a system one (`TextField` → `.searchable`, custom sheet → `.sheet`, custom row → `List` row), list the old one's modifiers and behaviors — `.autocorrectionDisabled()`, `.textInputAutocapitalization`, keyboard type, `.submitLabel` / `.onSubmit`, `.textContentType`, focus handling, `accessibilityIdentifier`s used by UI tests, labels and hints — and reapply each or say why it's dropped. Then diff your change against the original and check every removed line was meant to go.
-   - **Read your own screenshots as a reviewer.** Every screenshot you take is evidence: overlapping or clipped controls, truncated labels and words broken mid-word at accessibility sizes are findings — on screens you changed *and* ones you merely passed through. Report them even if you don't fix them; never present a screenshot that shows a defect without naming the defect.
-
-6. **Reproduce first, then test the consequence.** Before changing code, reproduce the failure with a fixed sequence of steps (or a unit test that fails), so you can show the same steps passing afterwards — along with the ordinary path. For every promise the UI makes, try the variation most likely to break it: undo a delete and check the item returns *to the same place*; refresh while VoiceOver is on a row; cancel halfway; go offline; switch accounts; open the same item in two windows; launch from the Home Screen instead of Xcode. Tie each claim to the evidence that actually tests it — a DST bug is proven by a unit test with a fixed time zone, not by a screenshot; a screenshot proves layout, not VoiceOver focus (see the claim → evidence table in `references/verification.md`). Never describe an unrun check as passed, and name what still needs a device, account or service.
-
-7. **Spend verification where the risk is.** Match effort to what could go wrong, not to a fixed ritual:
-   - *Light* (default for small, non-visual changes and read-only reviews): read the code, typecheck or build once, run the most relevant unit test.
-   - *Targeted* (UI, layout, accessibility or text changes): add one simulator run of the affected screen at the default size and the largest accessibility size; UI-test the changed interaction.
-   - *Full* (data migration, shared components used across many screens, lost-work or security fixes, or when the user asks): run the wider test suites and the extra variations from step 6.
-   Keep raw logs on disk and read summaries first (test name, first meaningful error, result); open full logs only on failure. Reuse one build for several test runs. Say which level you used and why; the user can ask for a lighter or stricter pass.
-
-8. **Report so a non-specialist can act on it.** Lead with plain language, then technical detail. For each fix: *What changed for the user* ("the Save button now wraps to two lines and stays tappable in a narrow iPad window"), *How it was checked* (the test or run, and the setting), *Still open* (e.g. "VoiceOver order not yet tried on a device"). Don't let one passing check sound like a verdict on the whole app ("accessible", "ready for the App Store").
-
-## Core rules (apply to nearly every screen)
+## Core rules
 
 **Accessibility**
-- Every interactive or meaningful element has a concise, localized `accessibilityLabel` (what it is — no role word like "button", no state). State goes in the value, outcome in the hint, and only when not obvious.
-- Images: decorative → `.accessibilityHidden(true)` / `Image(decorative:)`; meaningful → label. Icon-only buttons always get a label.
-- Group composite rows (`.accessibilityElement(children: .combine)` or one label) so VoiceOver reads one sensible item; re-expose secondary actions with `.accessibilityAction(named:)`.
-- Custom value controls (ratings, sliders, steppers) are one element with a value and `.accessibilityAdjustableAction`.
-- No gesture-only functionality: every swipe, long-press, drag or shake has a visible or accessibility-action alternative routed through the same code path (same confirmation, same undo).
-- Use text styles (`.body`, `.headline`, …) or `.custom(_:size:relativeTo:)`; never fixed sizes. Let text wrap; switch HStack→VStack at accessibility sizes (`dynamicTypeSize.isAccessibilitySize` or `ViewThatFits`).
-- Respect Reduce Motion, Reduce Transparency, Increase Contrast, Differentiate Without Color.
-- Tap targets at least 44×44 pt.
+- Concise, localized `accessibilityLabel` on every meaningful element (no role word, no state); state in the value, outcome in the hint. Icon-only buttons always labelled; decorative images hidden.
+- Group composite rows into one element; re-expose secondary actions with `.accessibilityAction(named:)`. Custom value controls are adjustable.
+- No gesture-only functionality.
+- Text styles, never fixed sizes, for content; wrap text and switch stacks at accessibility sizes. Re-check colors in every layout you switch to: a prominent button on a custom light tint needs a dark foreground.
+- Results of an action that happen off-screen or silently (a validation error, a timer ending, a save) must be visible where the user is looking and announced to VoiceOver.
+- Respect Reduce Motion / Transparency, Increase Contrast, Differentiate Without Color. Tap targets ≥ 44×44 pt.
 
 **Native feel**
-- Use system components first: `NavigationStack`/`NavigationSplitView`, `TabView`, `.toolbar`, `.searchable`, `List`, `.sheet` + detents, `.confirmationDialog`, `ContentUnavailableView`, `ShareLink`. Custom versions lose accessibility, keyboard, pointer, Liquid Glass styling and future OS improvements for free.
-- On iOS 26 and later, let system bars, tab bars and toolbars render their own glass material; don't paint opaque backgrounds behind them or simulate glass by hand.
-- Semantic colors (`.primary`, `.secondary`, `Color(.systemBackground)`, `.tint`) so Dark Mode, Increase Contrast and theming just work. Keep the palette small.
-- Size classes, not device idiom checks, for layout; iPad windows resize freely. Respect safe areas.
-- Modals always have a visible way out (Cancel/Done/close), with `.confirmationAction` / `.cancellationAction` placements.
+- System components first (`NavigationStack`, `TabView`, `.toolbar`, `.searchable`, `List`, `.sheet`, `.confirmationDialog`, `ContentUnavailableView`, `ShareLink`); on iOS 26+ let bars render their own glass.
+- Semantic colors; size classes, not idiom checks; safe areas; every modal has a visible way out.
 
 **UX**
-- Every async screen models four states: loading, content, empty, error. Empty and error states explain what happened and offer the next action. A refresh keeps existing content visible; an old response never overwrites a newer one.
-- Never block the main thread: no synchronous I/O, decoding or large image work on it; downsample images to display size.
-- Destructive actions are confirmed or undoable — prefer undo over "are you sure?".
-- Copy is human, specific and actionable ("Couldn't save — you're offline. We'll retry when you reconnect."), never raw error codes, and only promises what the code actually guarantees. Format dates, numbers, currency and plurals with formatters / String Catalogs.
-- Haptics are sparing and meaningful (`.sensoryFeedback` on success/failure/selection), never on every tap.
+- Async screens model loading, content, empty and error; refresh keeps content; stale responses never overwrite newer ones.
+- Nothing slow on the main thread. Destructive actions confirmed or undoable.
+- Human, specific copy that promises only what the code guarantees; formatters and String Catalogs for every new string, in all of the app's languages.
+- Sparing, meaningful haptics.
+
+**Not defects (common false alarms)**
+- Toolbar/navigation-bar items keep a fixed size at accessibility text sizes, like system bar items; offer the Large Content Viewer for custom ones instead of scaling them.
+- Close/Done that keeps persisted work isn't data loss; an adaptive layout that moves controls at large sizes is intentional.
+- Values the app deliberately doesn't prefill (offered through an explicit action) are a product choice, not a bug.
 
 **Code**
-- SwiftUI-first with Observation (`@Observable`, `@State`, `@Environment(Type.self)`), Swift concurrency (`.task`, `async/await`, `@MainActor`), `#Preview`. Drop to UIKit through representables only for what SwiftUI can't do.
-- Previews cover the hard cases: large Dynamic Type, dark mode, empty/error state, right-to-left, long localized strings.
-
-## Worked examples
-
-The `ios-quality-skills` repository that ships this skill also contains a runnable lab (`lab/`, recipes in `docs/RECIPES.md`): each recipe shows a broken and a repaired implementation of the same flow side by side, with unit and UI tests that tell them apart — late search results, undo after the list changes, weekly events across a DST change, migrating records with duplicate labels, VoiceOver focus on a form error, actions at large text sizes, UIKit control state, locale/RTL, split-view selection after a sheet closes, and widget/deep-link routing. When one of those matches the task, read the recipe and its test before writing your own fix. If only this skill folder is installed, the lab is not available; the references alone are enough.
+- SwiftUI-first with Observation and Swift concurrency; UIKit through representables only where needed. Previews for large type, dark mode, empty/error and long strings.
 
 ## Verifying your work
 
-- Typecheck what you write against the project's real SDK and deployment target, e.g. `xcrun swiftc -typecheck -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -target arm64-apple-ios17.0-simulator File.swift` (add `-swift-version 5` if the project is still in Swift 5 mode).
-- Run `scripts/legacy-api-scan.sh <path>` (add `--summary` for counts, `--strict` to fail CI). Treat hits as hints: the deployment target may justify a legacy call.
-- For UI changes, if the iOS Simulator tools are available: launch the app, check the screen at the largest accessibility text size (`xcrun simctl ui booted content_size accessibility-extra-extra-extra-large`), in dark mode, and inspect accessibility labels. Add `performAccessibilityAudit()` to a UI test when the project has UI tests.
-- `references/verification.md` covers build/target/scheme problems; `references/debugging-toolbox.md` covers simctl recipes.
+- Typecheck against the real SDK and target: `xcrun swiftc -typecheck -sdk "$(xcrun --sdk iphonesimulator --show-sdk-path)" -target arm64-apple-ios17.0-simulator File.swift`.
+- UI changes: largest text size via `xcrun simctl ui <device> content_size accessibility-extra-extra-extra-large`, dark mode, and `performAccessibilityAudit()` in a UI test where the project has UI tests.
+- `scripts/legacy-api-scan.sh <path>` for legacy APIs (hints, not verdicts).
 
-## Notes on sources and freshness
+## Worked examples and sources
 
-Inspired by Jordan Morgan's *A Best-in-Class iOS App* (58th edition), which the author offers free, with its companion Xcode project, at bestinclassiosapp.com. The guidance here is written independently — no text, code, images or assets from the book are included — and was checked against the Xcode 27.2 SDK in December 2026. This project is not affiliated with or endorsed by the author. Items still marked "verify" are facts that could not be checked locally (numbers, review rules, runtime behavior) — confirm them in Apple's documentation before relying on them. Apple's documentation, the Human Interface Guidelines and the installed SDK win any conflict with this skill.
+The `ios-quality-skills` repository also has a runnable lab (`lab/`, `docs/RECIPES.md`) with broken and repaired versions of common flows and the tests that tell them apart; read a matching recipe before writing your own fix. Without the repository, the references are enough.
+
+Inspired by Jordan Morgan's *A Best-in-Class iOS App* (58th edition), offered free with its companion project at bestinclassiosapp.com. Written independently — no text, code or assets from the book — and not affiliated with or endorsed by the author. Items marked "verify" couldn't be checked locally. Apple's documentation, the HIG and the installed SDK win any conflict.

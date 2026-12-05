@@ -7,6 +7,8 @@ Tests are how a fix becomes a claim you can defend. This file covers which frame
 
 Apple docs: [Swift Testing](https://developer.apple.com/documentation/testing) · [XCTest](https://developer.apple.com/documentation/xctest) · [StoreKit Test](https://developer.apple.com/documentation/storekittest)
 
+Start with the review checklist; open other sections only when a checklist item or the task points there (search for the heading).
+
 ## Contents
 1. Review checklist
 2. What goes where

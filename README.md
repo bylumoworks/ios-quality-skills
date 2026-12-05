@@ -1,6 +1,6 @@
 # iOS Quality Skills
 
-> **Public beta.** Measured on a small set of tasks so far — see [what has and hasn't been verified](#what-has-been-verified). Reports of cases where it got something wrong are the most useful contribution.
+> **Public beta.** Measured on a small set of tasks and two real apps so far — see [what has and hasn't been verified](#what-has-been-verified). Reports of cases where it got something wrong are the most useful contribution.
 
 **Reproduce the iOS bug, fix it, and show in the PR which behavior came back and under which conditions it was tested.**
 
@@ -192,12 +192,13 @@ Each folder in [`evals/`](evals/) holds a task prompt, any input files, a descri
 | Lab | 12 unit + 14 UI tests, three consecutive clean runs on an iOS 27.2 simulator ([STATUS](docs/STATUS.md)) |
 | CI (GitHub Actions) | Skill, command, manifest and eval checks, lab unit tests and the lab build pass on the hosted macOS runner. Hosted images don't have Xcode 27 yet, so CI currently runs on the newest Xcode they offer (26.6) and the lab UI tests run locally only |
 | Evals | 5 tasks, one run each, assertions written by us — a signal, not a benchmark ([EVALS](docs/EVALS.md)) |
-| Real app | Blind comparisons on one production SwiftUI/SwiftData app; mixed early results, two later wins by small margins |
+| Real apps | Two production apps, names withheld, blind grading against answer keys written before any attempt ([evidence](docs/evidence/README.md)): skills ahead in all 6 comparisons on a fitness app across Claude Code, Codex CLI and Antigravity (largest gain +2.5/10 on an audit-and-fix task); 47 vs 45 of 60 on a reading-tracker app. One run per arm |
 | Claude Code | Skill used by agents throughout development; plugin install from a published repo not yet tested |
-| Codex, Cursor, Gemini CLI | Manifests/command files present; **not yet tested** in those clients |
+| Codex CLI, Antigravity | Skill discovered from `.agents/skills/` and used in the real-app runs above |
+| Cursor, Gemini CLI | Manifests/command files present; **not yet tested** in those clients |
 | UIKit-heavy and iPad-first apps | Covered by the guidance; **no end-to-end case yet** |
 | Physical devices (VoiceOver speech, haptics, performance) | **Not tested** |
-| Cost | Runs with the skill used roughly 40–60% more tokens and more time than without it in our evals; the risk-based verification levels are meant to cut this and haven't been re-measured yet |
+| Cost | 0.9.0 made a simple bug fix up to ~3× more expensive with no gain; 0.10.0's fast lane brought that to about +7% with the same result. Audit-and-fix tasks still cost more with the skill (Claude: 305k vs 216k tokens, but 8 vs 22 minutes) — see [evidence](docs/evidence/fitness-app.md#cost-and-what-changed-because-of-it) |
 
 ## Contributing
 
