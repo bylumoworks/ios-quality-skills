@@ -8,6 +8,10 @@
 
 An Agent Skill and five commands for building, reviewing and verifying native iOS and iPadOS apps in SwiftUI and UIKit — plus a runnable lab that shows each important failure next to its repair, and the test cases used to measure whether the skill actually helps.
 
+![Before and after from the lab's adaptive recipe at the largest accessibility text size: the broken row truncates to "Meeti…" and "Det…"; the repaired row wraps the title and moves the Details button below it.](docs/images/large-text-before-after.png)
+
+*From the lab's `adaptive` recipe at the largest accessibility text size. Each recipe pairs a broken and a repaired implementation with tests that tell them apart — see [docs/RECIPES.md](docs/RECIPES.md).*
+
 The guidance is checked against **Xcode 27.2 / iOS 27.2 SDK / Swift 6.4** (December 2026). When your SDK is newer, the skill tells the agent to trust the installed SDK over itself.
 
 ## Start from the symptom
