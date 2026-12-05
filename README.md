@@ -1,5 +1,7 @@
 # iOS Quality Skills
 
+[![Verify](https://github.com/bylumoworks/ios-quality-skills/actions/workflows/verify.yml/badge.svg)](https://github.com/bylumoworks/ios-quality-skills/actions/workflows/verify.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 > **Public beta.** Measured on a small set of tasks and two real apps so far — see [what has and hasn't been verified](#what-has-been-verified). Reports of cases where it got something wrong are the most useful contribution.
 
 **Reproduce the iOS bug, fix it, and show in the PR which behavior came back and under which conditions it was tested.**
@@ -49,8 +51,6 @@ What it can't do for you: test on your physical device, guarantee App Review app
 ## Install
 
 > **Pick one route per agent.** Installing the skill twice (say, as a Claude Code plugin *and* with `npx skills` or the install script) loads two copies with the same name; the agent may read either or both. Remove one before switching routes.
-
-Replace `bylumoworks` with the GitHub owner of the copy you're installing from.
 
 <details>
 <summary><b>Any agent — <code>npx skills add</code></b></summary>
@@ -190,7 +190,7 @@ Each folder in [`evals/`](evals/) holds a task prompt, any input files, a descri
 | --- | --- |
 | Skill content vs Xcode 27.2 / iOS 27.2 SDK | API names and availability checked against the installed SDK; unverifiable facts marked "verify" |
 | Lab | 12 unit + 14 UI tests, three consecutive clean runs on an iOS 27.2 simulator ([STATUS](docs/STATUS.md)) |
-| CI (GitHub Actions) | Skill, command, manifest and eval checks, lab unit tests and the lab build pass on the hosted macOS runner. Hosted images don't have Xcode 27 yet, so CI currently runs on the newest Xcode they offer (26.6) and the lab UI tests run locally only |
+| CI (GitHub Actions) | [Verify](https://github.com/bylumoworks/ios-quality-skills/actions/workflows/verify.yml) runs on every push: skill, command, manifest and eval checks, lab unit tests and the lab build pass on the hosted macOS runner. Hosted images don't have Xcode 27 yet, so CI currently runs on the newest Xcode they offer (26.6) and the lab UI tests run locally only |
 | Evals | 5 tasks, one run each, assertions written by us — a signal, not a benchmark ([EVALS](docs/EVALS.md)) |
 | Real apps | Two production apps, names withheld, blind grading against answer keys written before any attempt ([evidence](docs/evidence/README.md)): skills ahead in all 6 comparisons on a fitness app across Claude Code, Codex CLI and Antigravity (largest gain +2.5/10 on an audit-and-fix task); 47 vs 45 of 60 on a reading-tracker app. One run per arm |
 | Claude Code | Skill used by agents throughout development; plugin install from a published repo not yet tested |
