@@ -95,6 +95,12 @@ Status bar
 - DO confirm state changes that silently destroy user data even when they don't look destructive — e.g. "Mark as
   finished" or "Did not finish" that resets a saved position, a status change that clears progress. Say what will be
   lost ("Your bookmark at page 214 will be cleared"), or make it undoable.
+- DO label confirm buttons with the consequence, not a bare verb: "Close Without Saving", "End Reading" — not "Delete"
+  or "OK". A short verb can read as something worse (in Turkish "Sil" sounds like deleting the whole item). Give
+  irreversible choices the destructive role.
+- DO route the same outcome through the same completion flow. If finishing from a menu and finishing from the main
+  editor both end a task, both should reach the same result screen (rating, summary, share), so neither path silently
+  skips steps.
 - DON'T add a confirmation where nothing is lost. Confirm only when the action discards something the user can't get
   back: "Mark as finished" on an item with no saved progress, or Cancel on an untouched form, should just happen. A
   dialog on every tap teaches users to dismiss dialogs without reading, including the ones that matter. Decide per call

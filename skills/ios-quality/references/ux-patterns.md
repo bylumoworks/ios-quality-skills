@@ -212,6 +212,11 @@ List(notes) { NoteRow(note: $0) }
 
 - DO use the system search field: SwiftUI `.searchable`, UIKit `UISearchController`, because users know its
   placement, clear button, Cancel, and keyboard behavior.
+- DO tell VoiceOver users the outcome when results arrive asynchronously — the count, "no results" with the next
+  step, or the error — with `AccessibilityNotification.Announcement`, because a silent list update looks like
+  nothing happened. Give each row's action button the item's name ("Add *Title* to shelf"), not one shared label.
+- DO include the user's own items in search when the catalog may not know them (manually added or imported records),
+  so search never dead-ends with an offer to add a duplicate.
 - DO show suggestions/recents on focus, results while typing, and `ContentUnavailableView.search` for none.
 - DO write a specific prompt ("Search recipes or ingredients"), not just "Search".
 - DO show progress for network search and debounce queries with `.task(id: query)` + `try await Task.sleep`.
@@ -363,6 +368,8 @@ interactive driver (`UIPercentDrivenInteractiveTransition` / `UIViewPropertyAnim
 
 ## 8. Localization
 
+- DO remove String Catalog keys your change made unused (Xcode marks them stale after a build), so translators don't
+  keep maintaining dead strings.
 - DO put every user-facing string in a String Catalog (`.xcstrings`, Xcode 15+). SwiftUI `Text("Literal")` and
   `String(localized:)` / `LocalizedStringResource` (iOS 16+) are extracted automatically on build.
 - DO add a translator comment when meaning is ambiguous: `String(localized: "Open", comment: "Button: open the file")`.
@@ -419,6 +426,10 @@ Testing:
 ## 9. Micro-animations and haptics
 
 Animations: to inform (state change), reinforce (action registered), direct attention, or delight (rarely).
+- DO let continuously changing input settle before doing expensive work. A drag across a rating or slider should
+  update a local draft on every step but save to storage, reload widgets or render share images once the value stops
+  changing (a few hundred ms) — and also when the screen closes, so a quick exit still keeps the value. Only writing
+  "when the value changes" still writes on every step of a drag.
 - DO keep them short (most 0.2-0.4 s; under 1 s always) and use springs (`.spring`, `.snappy`, `.bouncy`) for
   physical feel.
 - DO honor Reduce Motion: `@Environment(\.accessibilityReduceMotion)`; swap movement for opacity.
