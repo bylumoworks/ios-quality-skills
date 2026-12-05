@@ -4,16 +4,17 @@ permissions:
   contents: read
 jobs:
   verify:
-    # The lab and the skill are checked against Xcode 27; pick the newest Xcode 27 the runner image provides.
+    # The skill is checked against Xcode 27 locally. Hosted runners may lag behind: use Xcode 27 when the
+    # image has it, otherwise the newest Xcode available, and print which one ran.
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Select Xcode 27
+      - name: Select Xcode
         run: |
           XC=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
           if [ -z "$XC" ]; then
-            echo "No Xcode 27 on this runner image; available:"; ls -d /Applications/Xcode*.app
-            exit 1
+            XC=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+            echo "::warning::Xcode 27 is not on this runner image; using $(basename "$XC")"
           fi
           sudo xcode-select -s "$XC"
           xcodebuild -version
