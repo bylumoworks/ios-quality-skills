@@ -194,7 +194,7 @@ Each folder in [`evals/`](evals/) holds a task prompt, any input files, a descri
 | Evals | 5 tasks, one run each, assertions written by us — a signal, not a benchmark ([EVALS](docs/EVALS.md)) |
 | Real apps | Two production apps, names withheld, blind grading against answer keys written before any attempt ([evidence](docs/evidence/README.md)): skills ahead in all 6 comparisons on a fitness app across Claude Code, Codex CLI and Antigravity (largest gain +2.5/10 on an audit-and-fix task); 47 vs 45 of 60 on a reading-tracker app. One run per arm |
 | Claude Code | Skill used by agents throughout development; plugin install from a published repo not yet tested |
-| Codex CLI, Antigravity | Skill discovered from `.agents/skills/` and used in the real-app runs above |
+| Codex CLI, Antigravity | Skill discovered from `.agents/skills/` and used in the real-app runs above; Codex `plugin marketplace add` + `plugin add` from the public repo installs 0.10.0 |
 | Cursor, Gemini CLI | Manifests/command files present; **not yet tested** in those clients |
 | UIKit-heavy and iPad-first apps | Covered by the guidance; **no end-to-end case yet** |
 | Physical devices (VoiceOver speech, haptics, performance) | **Not tested** |
