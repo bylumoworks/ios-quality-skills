@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: review-legacy-swiftui-view
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  A prioritized review of InboxView.swift that catches the accessibility blockers (unlabeled icon button,
+  fixed font sizes, long-press-only delete, unread dot conveyed by color only, unformatted date), native-feel
+  problems (no List/swipe actions, no empty/error/loading states, crash-prone try!), and outdated APIs, with a
+  corrected file using current iOS 17 APIs.

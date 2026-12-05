@@ -1,0 +1,39 @@
+{
+  "name": "ios-quality",
+  "version": "0.9.0",
+  "description": "Build, review and verify native iOS and iPadOS apps in SwiftUI and UIKit: accessibility, native design, UX states, Apple framework gotchas and Xcode verification.",
+  "author": {
+    "name": "Lumo Works"
+  },
+  "homepage": "https://github.com/bylumoworks/ios-quality-skills",
+  "repository": "https://github.com/bylumoworks/ios-quality-skills",
+  "license": "MIT",
+  "keywords": [
+    "ios",
+    "ipados",
+    "swiftui",
+    "uikit",
+    "accessibility",
+    "xcode",
+    "ios-27"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "iOS Quality",
+    "shortDescription": "Build, review and verify native iOS and iPadOS flows",
+    "longDescription": "A version-aware playbook for iOS and iPadOS apps in SwiftUI and UIKit: accessibility, native design, loading/empty/error states, Apple framework gotchas and Xcode verification, with severity-grouped findings and honest evidence tiers. Complements Apple's built-in Xcode 27 agent skills.",
+    "developerName": "Lumo Works",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/bylumoworks/ios-quality-skills",
+    "defaultPrompt": [
+      "Audit this screen for VoiceOver, Dynamic Type and native behavior. Read-only.",
+      "We're moving to Xcode 27 and keeping our deployment target. What breaks?",
+      "This widget works in previews but not on device. Find every cause."
+    ]
+  }
+}

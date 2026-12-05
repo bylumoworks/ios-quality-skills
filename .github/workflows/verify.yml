@@ -1,0 +1,21 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    # The lab and the skill are checked against Xcode 27; pick the newest Xcode 27 the runner image provides.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 27
+        run: |
+          XC=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
+          if [ -z "$XC" ]; then
+            echo "No Xcode 27 on this runner image; available:"; ls -d /Applications/Xcode*.app
+            exit 1
+          fi
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+      - name: Verify (skill, commands, manifests, evals, lab tests, build)
+        run: ./Checks/verify.sh

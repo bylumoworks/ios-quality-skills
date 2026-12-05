@@ -1,0 +1,18 @@
+name: Propose a lab recipe
+description: Share a reproducible iOS behavior worth teaching.
+title: "[Recipe]: "
+body:
+  - type: textarea
+    id: journey
+    attributes:
+      label: User task and reproduction
+      placeholder: Starting state, exact steps, observed and expected outcomes.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Verification boundaries
+      placeholder: OS, device, and what you ran versus inspected. Use synthetic data only.
+    validations:
+      required: true

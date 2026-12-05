@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: widget-missing-from-gallery
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  diagnosis.md finds every cause: CheckInWidget missing from the WidgetBundle and from target membership, duplicate
+  widget kind, the intent writing to UserDefaults.standard instead of the App Group suite, the widget extension
+  missing the App Group entitlement, and no WidgetCenter reload after writes; fixed files correct them and the
+  verification steps exercise the real device flow.

@@ -1,0 +1,14 @@
+.build/
+DerivedData/
+__pycache__/
+.DS_Store
+*.xcresult
+xcuserdata/
+
+# Secrets and signing material — never commit
+.env
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+AuthKey_*.p8

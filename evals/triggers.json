@@ -1,0 +1,56 @@
+{
+  "about": "Routing prompts for Checks/trigger-check.py. Our entry points are read from skills/ios-quality/SKILL.md and .claude/commands/*.md. 'distractors' are paraphrased descriptions of neighboring skills an agent may also have installed (Apple's Xcode 27 agent skills and a generic web skill). Each prompt names the entry point that must rank first by TF-IDF cosine over descriptions.",
+  "collision_threshold": 0.35,
+  "distractors": {
+    "swiftui-specialist": "Apple's guidance on idiomatic SwiftUI code: view structure and identity, data flow with state and bindings, environment values, modifier order, ForEach identifiers, animations, and soft-deprecated SwiftUI APIs to replace when editing SwiftUI code.",
+    "modernize-tests": "Modernize unit test suites: migrate XCTest test cases and assertions to Swift Testing with #expect, #require, parameterized arguments, traits, tags and suites.",
+    "device-interaction": "Drive an app running on a device or simulator: capture screenshots, read the UI element hierarchy, and send taps, swipes and typed text to check how the app behaves.",
+    "app-resizability": "Modernize UIKit apps for multiple windows: replace UIScreen.main, interfaceOrientation and other shared application state with scene-based APIs, adopt the scene lifecycle, and update safe area inset handling.",
+    "web-react": "Build and review React and Next.js web front ends: components, hooks, CSS and Tailwind layout, browser accessibility with ARIA and WCAG, bundle size and server-side rendering."
+  },
+  "prompts": [
+    {"expect": "ios-quality", "prompt": "Build a saved recipes screen in SwiftUI with search, delete and favorites for iOS 17."},
+    {"expect": "ios-quality", "prompt": "Is this iOS settings screen accessible with VoiceOver and Dynamic Type?"},
+    {"expect": "ios-quality", "prompt": "Make this iPad flow feel native: navigation, sheets and Liquid Glass bars."},
+    {"expect": "ios-quality", "prompt": "Add an empty state and error state with retry to our iOS list that loads from the network."},
+    {"expect": "ios-quality", "prompt": "Integrate WidgetKit and App Intents so the widget's button marks a habit done."},
+    {"expect": "ios-quality", "prompt": "Review my UIKit form for Voice Control and localization problems."},
+
+    {"expect": "ios-audit", "prompt": "Audit the checkout flow read-only and give me severity-grouped findings with file:line and fix plans."},
+    {"expect": "ios-audit", "prompt": "Do a read-only quality audit of our onboarding screens; don't edit any code, just report who is affected and how to repro."},
+    {"expect": "ios-audit", "prompt": "Give me fix plans another agent could execute for every accessibility finding in the profile screen, without changing files."},
+    {"expect": "ios-audit", "prompt": "Audit the whole app and group the findings by severity."},
+
+    {"expect": "ios-fix", "prompt": "Fix the bug where swiping down the editor sheet loses the draft, everywhere it happens, and verify it."},
+    {"expect": "ios-fix", "prompt": "Reproduce the stale search results bug first, then fix it and report the evidence."},
+    {"expect": "ios-fix", "prompt": "Replace our custom search field with the system one but carry over its keyboard and submit behavior, then verify."},
+    {"expect": "ios-fix", "prompt": "Fix this audit finding end to end and tell me which evidence tier each check reached."},
+
+    {"expect": "ios-break", "prompt": "Stress-test the UI with German and Turkish strings at the largest text size and screenshot what breaks."},
+    {"expect": "ios-break", "prompt": "Try right-to-left, dark mode and Increase Contrast in the Simulator and find layouts that break."},
+    {"expect": "ios-break", "prompt": "What happens to our lists with huge data, empty data and offline? Take screenshots of breakages."},
+    {"expect": "ios-break", "prompt": "Run the app at AX5 with pseudolanguages and report clipped or truncated labels with file:line."},
+
+    {"expect": "ios-migrate", "prompt": "We're moving to Xcode 27 with an iOS 17 deployment target. What breaks and what's deprecated?"},
+    {"expect": "ios-migrate", "prompt": "Plan our migration to the iOS 27 SDK and run the legacy API scanner."},
+    {"expect": "ios-migrate", "prompt": "We want to raise the deployment target from iOS 16 to iOS 18; give me a prioritized migration plan."},
+    {"expect": "ios-migrate", "prompt": "Which build breakers and behavior changes does the new Xcode toolchain bring for our app?"},
+
+    {"expect": "ios-why-not-on-device", "prompt": "The widget shows in Xcode previews but not in the gallery on my phone."},
+    {"expect": "ios-why-not-on-device", "prompt": "Push notifications work when I run from Xcode but not in the TestFlight build."},
+    {"expect": "ios-why-not-on-device", "prompt": "It works from Xcode but when I launch it from the Home Screen the setting is ignored; check schemes and launch arguments."},
+    {"expect": "ios-why-not-on-device", "prompt": "Our share extension is missing on device; compare entitlements and the built product's Info.plist."},
+
+    {"expect": "swiftui-specialist", "prompt": "What's the idiomatic way to pass an environment value into views inside a ForEach, and does modifier order matter?"},
+    {"expect": "swiftui-specialist", "prompt": "Which soft-deprecated SwiftUI APIs should I replace, and how should state and bindings flow between these views?"},
+    {"expect": "modernize-tests", "prompt": "Migrate our XCTest suite to Swift Testing with #expect and parameterized tests."},
+    {"expect": "modernize-tests", "prompt": "Convert these XCTAssertEqual assertions into Swift Testing suites with tags and traits."},
+    {"expect": "device-interaction", "prompt": "Tap the login button in the running app, type the test email, and tell me what the next screen shows."},
+    {"expect": "device-interaction", "prompt": "Read the UI element hierarchy of the current screen and swipe to the third page."},
+    {"expect": "app-resizability", "prompt": "Replace UIScreen.main and interfaceOrientation in our UIKit app so it works with multiple windows."},
+    {"expect": "app-resizability", "prompt": "Our UIKit app reads shared application state for the key window; adopt scene-based APIs and fix safe area inset handling."},
+    {"expect": "web-react", "prompt": "Review my React component's hooks and fix the Tailwind layout on mobile browsers."},
+    {"expect": "web-react", "prompt": "Make our Next.js checkout page pass WCAG with proper ARIA labels and reduce the bundle size."},
+    {"expect": "web-react", "prompt": "Why does my React app re-render so often, and should this page use server-side rendering?"}
+  ]
+}

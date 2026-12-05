@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: build-recipes-list-screen
+expected_outcome: |
+  RecipesView.swift written with modern SwiftUI (Observation, NavigationStack, .task, .searchable), all four
+  data states including ContentUnavailableView, accessible rows and buttons, Dynamic Type friendly text,
+  formatted cook time, and a non-gesture-only delete with undo or confirmation.

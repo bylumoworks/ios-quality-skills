@@ -1,0 +1,8 @@
+Target layout (from Xcode):
+- App target "Habits": HabitsApp.swift, ContentView.swift, SharedStore.swift
+  Entitlements: com.apple.security.application-groups = [group.com.example.habits]
+- Widget extension target "HabitWidgetsExtension": HabitWidgetsBundle.swift, StreakWidget.swift, SharedStore.swift
+  (CheckInWidget.swift sits in the HabitWidgets/ folder in the project navigator; its Target Membership box is unchecked)
+  Entitlements file: none
+- In the app, ContentView increments SharedStore "checkins" and "streak" when the user taps Check In
+  (it writes with SharedStore.defaults.set(...)). Nothing else happens after the write.

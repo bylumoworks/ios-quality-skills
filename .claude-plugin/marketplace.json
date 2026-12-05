@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ios-quality-skills",
+  "description": "Agent skill and commands for building, reviewing and verifying native iOS and iPadOS apps.",
+  "owner": {
+    "name": "Lumo Works"
+  },
+  "plugins": [
+    {
+      "name": "ios-quality",
+      "version": "0.9.0",
+      "source": "./",
+      "description": "Build, review and verify native iOS and iPadOS apps in SwiftUI and UIKit, with audit, fix, stress-test, migration and on-device diagnosis commands.",
+      "author": {
+        "name": "Lumo Works"
+      },
+      "license": "MIT",
+      "category": "development",
+      "keywords": [
+        "ios",
+        "ipados",
+        "swiftui",
+        "uikit",
+        "accessibility",
+        "xcode",
+        "ios-27"
+      ]
+    }
+  ]
+}

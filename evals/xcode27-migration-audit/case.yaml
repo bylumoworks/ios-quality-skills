@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: xcode27-migration-audit
+context:
+  scaffold_script: place-files.sh
+expected_outcome: |
+  migration.md identifies that the iOS 27 SDK requires the UIScene lifecycle (top blocker), the launch screen key,
+  that UIDesignRequiresCompatibility is ignored and UIRequiresFullScreen no longer blocks resizing, the deprecations
+  (canOpenURL, On-Demand Resources, app-delegate lifecycle and orientation methods, CLGeocoder, PreviewProvider),
+  the discarded @State init assignment, and keeps iOS 17 compatibility; corrected files implement a scene delegate
+  or SwiftUI App lifecycle.

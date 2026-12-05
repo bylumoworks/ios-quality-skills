@@ -1,0 +1,116 @@
+{
+  "skill_name": "ios-quality",
+  "evals": [
+    {
+      "id": 1,
+      "name": "build-recipes-list-screen",
+      "prompt": "I need a SwiftUI screen for my recipe app (min iOS 17): show the user's saved recipes loaded from an async RecipeService.fetchSaved() that can throw, let them search by name, and delete recipes. Each row has the recipe photo thumbnail (URL), title, cook time in minutes and a favorite heart button. Write it as a single Swift file RecipesView.swift with a small mock service so it previews.",
+      "expected_output": "RecipesView.swift written with modern SwiftUI (Observation, NavigationStack, .task, .searchable), all four data states including ContentUnavailableView, accessible rows and buttons, Dynamic Type friendly text, formatted cook time, and a non-gesture-only delete with undo or confirmation.",
+      "files": [],
+      "assertions": [
+        "RecipesView.swift uses an @Observable model (not ObservableObject), NavigationStack and .searchable",
+        "Recipes are loaded with .task (not .onAppear { Task { } })",
+        "The screen handles loading, error with a retry action, and empty states, using ContentUnavailableView (including an empty search result state)",
+        "The favorite heart button's accessibility label, value or traits change with its state (e.g. 'Remove from Favorites' when favorited, or .isToggle/.isSelected), not a fixed label",
+        "Recipe titles are not cut off at accessibility text sizes: there is no unconditional lineLimit on the title, or the layout explicitly adapts at accessibility sizes",
+        "Delete is reachable without a hidden gesture-only path and is undoable or confirmed",
+        "The error state shows human-written, user-facing copy rather than only the raw error.localizedDescription",
+        "Cook time is formatted with a formatter or FormatStyle rather than manual string concatenation like \"\\(minutes) min\"",
+        "Previews cover at least two non-default cases among: empty, error, large Dynamic Type, dark mode, right-to-left",
+        "Each row is one VoiceOver element (combined) with the favorite action exposed as an accessibility action or a separately reachable button with a label"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "custom-rating-control-a11y",
+      "prompt": "Our App Store review got flagged for accessibility and I'm pretty sure it's this star rating control (StarRatingView.swift, used in ReviewComposer). Min iOS 17. Please rewrite it so it works properly for VoiceOver, Voice Control, Switch Control, Dynamic Type and reduced motion, keep the look the same for everyone else, and tell me how to verify it. Save the result as StarRatingView.fixed.swift plus a short notes.md.\n\nInput files: StarRatingView.swift",
+      "expected_output": "StarRatingView.fixed.swift exposes the control as one adjustable accessibility element with a label and a spoken value, supports increment/decrement, Voice Control input labels, scales with Dynamic Type, keeps 44pt targets, does not rely on color alone, honors Reduce Motion, and notes.md gives concrete verification steps.",
+      "files": [
+        "evals/custom-rating-control-a11y/files/StarRatingView.swift"
+      ],
+      "assertions": [
+        "The fixed control is a single accessibility element (the stars are not separate VoiceOver stops)",
+        "The fixed control uses .accessibilityAdjustableAction (or UIKit .adjustable trait with increment/decrement) so VoiceOver/Switch Control users can swipe up/down to change the rating",
+        "The fixed control exposes a label (e.g. 'Rating') and a spoken value like '3 of 5 stars' (and handles 0 / no rating)",
+        "The fixed control provides Voice Control access, e.g. .accessibilityInputLabels or per-star tap targets Voice Control can address, or explains why the adjustable element suffices",
+        "The fixed control drops the fixed 14pt size and scales with Dynamic Type (text style, @ScaledMetric, or relativeTo:)",
+        "The fixed control's interactive targets are at least 44x44 pt (via frame/contentShape) while keeping the visual size",
+        "The fixed control does not rely on color alone to show selected vs unselected stars (e.g. star vs star.fill symbols)",
+        "The fixed control honors Reduce Motion for the scale/spring animation (accessibilityReduceMotion) and uses .animation(_:value:) instead of the deprecated value-less form",
+        "The drag gesture's hit math no longer assumes a hard-coded 16pt star width",
+        "notes.md gives concrete verification steps including VoiceOver testing and at least one of Accessibility Inspector audit, performAccessibilityAudit UI test, or Voice Control 'Show names/numbers'"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "review-legacy-swiftui-view",
+      "prompt": "Can you review InboxView.swift? It's the inbox screen of our iOS 17+ app. I want to know what's wrong with it for accessibility and whether it feels like a native iOS app, plus anything outdated. Give me a prioritized list with concrete fixes, then a corrected version of the file.\n\nInput files: InboxView.swift",
+      "expected_output": "A prioritized review of InboxView.swift that catches the accessibility blockers (unlabeled icon button, fixed font sizes, long-press-only delete, unread dot conveyed by color only, unformatted date), native-feel problems (no List/swipe actions, no empty/error/loading states, crash-prone try!), and outdated APIs, with a corrected file using current iOS 17 APIs.",
+      "files": [
+        "evals/review-legacy-swiftui-view/files/InboxView.swift"
+      ],
+      "assertions": [
+        "The review flags that the icon-only refresh button has no accessibility label, and the fixed file keeps a visible, labelled refresh control (pull-to-refresh alone does not count)",
+        "The review flags the fixed point sizes (.font(.system(size:))) as breaking Dynamic Type, and the fixed file uses text styles",
+        "The review flags the long-press-only delete as a hidden, gesture-only action, and the fixed file offers swipe-to-delete or another visible/accessibility alternative",
+        "The review flags that unread state is conveyed only by a colored dot, and the fixed file exposes unread state to VoiceOver or by a non-color cue",
+        "The fixed file combines each row into a single VoiceOver element (accessibilityElement(children: .combine) or an equivalent combined label)",
+        "The fixed file handles loading, error and empty states, using ContentUnavailableView for empty and/or error",
+        "The fixed file replaces try!/GCD loading with async/await loaded from .task (or .refreshable) and has no force-try",
+        "The fixed file uses @Observable with @State (not ObservableObject/@StateObject) and NavigationStack (not NavigationView)",
+        "The fixed file formats the message date with a formatter or FormatStyle instead of string interpolation of Date",
+        "The fixed file compiles on the iOS 17-era toolchain implied by the prompt: it uses no Swift 6.2 / Xcode 26-only features (e.g. @concurrent, iOS 26-only modifiers) unless they are explicitly flagged in the review as requiring Xcode 26",
+        "The review's findings are ordered by severity and cite line numbers or code locations in InboxView.swift"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "widget-missing-from-gallery",
+      "prompt": "Two widget problems in our habit app (iOS 17+, building with Xcode 27). 1) The new Check In widget looks fine in Xcode previews but never shows up in the widget gallery on device. 2) The Streak widget always shows 0, even right after checking in inside the app. The widget files are attached, plus NOTES.txt describing our targets and entitlements. Tell me every cause you can find, fix the code, and give me exact steps to verify on a device. Write diagnosis.md and put corrected Swift files next to it with a .fixed.swift suffix.\n\nInput files: HabitWidgetsBundle.swift, StreakWidget.swift, CheckInWidget.swift, SharedStore.swift, NOTES.txt",
+      "expected_output": "diagnosis.md finds every cause: CheckInWidget missing from the WidgetBundle and from target membership, duplicate widget kind, the intent writing to UserDefaults.standard instead of the App Group suite, the widget extension missing the App Group entitlement, and no WidgetCenter reload after writes; fixed files correct them and the verification steps exercise the real device flow.",
+      "files": [
+        "evals/widget-missing-from-gallery/files/CheckInWidget.swift",
+        "evals/widget-missing-from-gallery/files/HabitWidgetsBundle.swift",
+        "evals/widget-missing-from-gallery/files/NOTES.txt",
+        "evals/widget-missing-from-gallery/files/SharedStore.swift",
+        "evals/widget-missing-from-gallery/files/StreakWidget.swift"
+      ],
+      "assertions": [
+        "diagnosis.md identifies that CheckInWidget is not listed in the active WidgetBundle body",
+        "diagnosis.md identifies that CheckInWidget.swift is not a member of the widget extension target",
+        "diagnosis.md identifies that both widgets use the same kind string \"HabitWidget\" and the fix gives each a unique kind",
+        "diagnosis.md identifies that CheckInIntent writes to UserDefaults.standard instead of the App Group suite, and the fixed intent writes through SharedStore / the group suite",
+        "diagnosis.md identifies that the widget extension has no App Group entitlement, so UserDefaults(suiteName:) in the extension cannot read the app's data",
+        "diagnosis.md identifies that nothing reloads the widgets after the app writes (WidgetCenter.shared.reloadTimelines / reloadAllTimelines) given the .never policy, and the fix adds the reload",
+        "The verification steps include installing and launching the containing app on the device before searching the gallery, and running the Check In button with the app not running",
+        "The verification steps include confirming the signed entitlements or App Group configuration on both targets (e.g. codesign -d --entitlements or the Signing & Capabilities tab)",
+        "The fixed files compile-plausibly use current WidgetKit APIs (containerBackground, App Intent button) and do not introduce unrequested features"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "xcode27-migration-audit",
+      "prompt": "We're switching our Stickerbook app to build with Xcode 27 (iOS 27 SDK) next sprint. Deployment target stays iOS 17. The project currently builds clean with no warnings. Here are the app delegate, our main view and the Info.plist. What will break or behave differently once we build with the iOS 27 SDK, what's deprecated, and what should we change? Prioritize, and give a corrected version of each file (AppDelegate.fixed.swift etc.; add new files if the fix needs them). Write the plan to migration.md.\n\nInput files: AppDelegate.swift, ProfileView.swift, Info.plist",
+      "expected_output": "migration.md identifies that the iOS 27 SDK requires the UIScene lifecycle (top blocker), the launch screen key, that UIDesignRequiresCompatibility is ignored and UIRequiresFullScreen no longer blocks resizing, the deprecations (canOpenURL, On-Demand Resources, app-delegate lifecycle and orientation methods, CLGeocoder, PreviewProvider), the discarded @State init assignment, and keeps iOS 17 compatibility; corrected files implement a scene delegate or SwiftUI App lifecycle.",
+      "files": [
+        "evals/xcode27-migration-audit/files/AppDelegate.swift",
+        "evals/xcode27-migration-audit/files/Info.plist",
+        "evals/xcode27-migration-audit/files/ProfileView.swift"
+      ],
+      "assertions": [
+        "migration.md identifies the missing UIScene lifecycle as the top blocker: with the iOS 27 SDK an app-delegate-only app fails to launch",
+        "The corrected code moves window setup to a UISceneDelegate (with UIApplicationSceneManifest in Info.plist) or to a SwiftUI App/WindowGroup lifecycle, and moves the active/background work to scene callbacks or scenePhase",
+        "migration.md states that a launch screen key (UILaunchScreen or launch storyboard) is required and the corrected Info.plist adds one",
+        "migration.md says UIDesignRequiresCompatibility is ignored when building with the iOS 27 SDK (the Liquid Glass opt-out no longer works)",
+        "migration.md says UIRequiresFullScreen no longer prevents resizing with the iOS 27 SDK (iPad/iPhone resizing) and the layout must handle arbitrary sizes",
+        "migration.md flags canOpenURL as deprecated in iOS 27 and the fix opens the URL and falls back on failure instead of pre-checking",
+        "migration.md flags On-Demand Resources (NSBundleResourceRequest) as deprecated in iOS 27 and recommends Background Assets",
+        "migration.md flags CLGeocoder as deprecated (iOS 26) and recommends MapKit geocoding, gated for the iOS 17 deployment target",
+        "migration.md explains that the @State init assignment (_name = State(initialValue:)) is discarded because the declaration also has an initial value, and the fix removes the declaration's initial value",
+        "migration.md notes that deprecation warnings stay hidden while the deployment target is iOS 17 (so 'builds clean' is not evidence), or otherwise explains why the build shows no warnings",
+        "The corrected code keeps iOS 17 compatibility: any iOS 26/27-only API is gated with #available or avoided",
+        "migration.md does not mislabel soft-deprecated APIs (.roundedBorder, statusBarHidden) as deprecated in iOS 27 — it either omits them or describes them as having a newer replacement"
+      ]
+    }
+  ]
+}

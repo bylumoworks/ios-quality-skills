@@ -1,0 +1,310 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "1. Start Oak" : {
+
+    },
+    "2. Start Orion" : {
+
+    },
+    "3. Finish Orion" : {
+
+    },
+    "4. Finish Oak" : {
+
+    },
+    "A meeting is scheduled for 09:00 on March 2, 2026. The next occurrence should also start at 09:00, even after the clock changes." : {
+
+    },
+    "A weekly event crosses DST" : {
+
+    },
+    "Archive could not be read." : {
+
+    },
+    "Broken" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Change the list before undo" : {
+
+    },
+    "Choose a route" : {
+
+    },
+    "Control response order" : {
+
+    },
+    "Delete Oak" : {
+
+    },
+    "Delete second Oak" : {
+
+    },
+    "Details" : {
+
+    },
+    "Details opened" : {
+
+    },
+    "Draft for %@" : {
+
+    },
+    "Enter a title before saving." : {
+
+    },
+    "Error focus" : {
+
+    },
+    "Exit" : {
+
+    },
+    "Expected: r2 in both Turkish screenshot slots" : {
+
+    },
+    "Expose control state with UIKit" : {
+
+    },
+    "Find the error with VoiceOver" : {
+
+    },
+    "Fixed test date · New York" : {
+
+    },
+    "Focus moves requested: %lld" : {
+
+    },
+    "Implementation" : {
+
+    },
+    "Insert a new row at top" : {
+
+    },
+    "Inspect a detail without losing your place" : {
+
+    },
+    "Inspect route" : {
+
+    },
+    "Keep actions reachable at large text" : {
+
+    },
+    "Keep notes during an upgrade" : {
+
+    },
+    "Keep selection after a sheet closes" : {
+
+    },
+    "Large text" : {
+
+    },
+    "Late search" : {
+
+    },
+    "Late search result" : {
+
+    },
+    "Locale is independent of storefront" : {
+
+    },
+    "Localization" : {
+
+    },
+    "Lumo Lab Route" : {
+
+    },
+    "Lumo iOS Lab" : {
+
+    },
+    "Match language, format and direction" : {
+
+    },
+    "Medium: r2 · Large: %@" : {
+
+    },
+    "Meeting follow-up and accessibility notes" : {
+
+    },
+    "Migrate an in-memory v1 archive" : {
+
+    },
+    "Migrate fixture" : {
+
+    },
+    "Migration" : {
+
+    },
+    "Mute sample" : {
+
+    },
+    "Mute sample sounds" : {
+
+    },
+    "No details opened" : {
+
+    },
+    "No result yet" : {
+
+    },
+    "North route" : {
+
+    },
+    "Off" : {
+
+    },
+    "On" : {
+
+    },
+    "One storefront slot is stale" : {
+
+    },
+    "Open adaptive navigation lab" : {
+
+    },
+    "Open the archive lab" : {
+
+    },
+    "Open the archive recipe from the Home Screen." : {
+
+    },
+    "Preview Arabic" : {
+
+    },
+    "Preview accessibility text" : {
+
+    },
+    "Records retained: %lld" : {
+
+    },
+    "Recurrence" : {
+
+    },
+    "Redo deletion" : {
+
+    },
+    "Repaired" : {
+
+    },
+    "Reported as ready" : {
+
+    },
+    "Reset" : {
+
+    },
+    "River route" : {
+
+    },
+    "Route editor" : {
+
+    },
+    "Routes" : {
+
+    },
+    "Rows in order" : {
+
+    },
+    "Sample sounds are muted" : {
+
+    },
+    "Sample sounds are on" : {
+
+    },
+    "Save sample" : {
+
+    },
+    "Saved: %@" : {
+
+    },
+    "Select a record, open its editor and close without saving. Compare where you land." : {
+
+    },
+    "Selection" : {
+
+    },
+    "Small layout and accessibility type" : {
+
+    },
+    "Sound control" : {
+
+    },
+    "Start Oak, start Orion, then deliver Orion before Oak. The newest search should stay visible." : {
+
+    },
+    "Storefront" : {
+
+    },
+    "Synthetic data · not a live App Store check" : {
+
+    },
+    "Title" : {
+
+    },
+    "Turn on VoiceOver and activate the control twice. Can you tell whether the next tap will mute or unmute?" : {
+
+    },
+    "Two records share a label but have different IDs. Both must survive the migration." : {
+
+    },
+    "UIKit toggle" : {
+
+    },
+    "Undo" : {
+
+    },
+    "Undo after a list changes" : {
+
+    },
+    "Undo deletion" : {
+
+    },
+    "Unmute sample" : {
+
+    },
+    "Use VoiceOver on hardware" : {
+
+    },
+    "Verify the route from a widget." : {
+
+    },
+    "Visual state vs accessibility value" : {
+
+    },
+    "lab.locale.heading" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ميزانية اللوازم"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Supply budget"
+          }
+        }
+      }
+    },
+    "lab.locale.note" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "يتبع المبلغ واتجاه القراءة اللغة المختارة."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The amount and reading direction follow your selected locale."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

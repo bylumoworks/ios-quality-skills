@@ -1,0 +1,4 @@
+interface:
+  display_name: "iOS Quality"
+  short_description: "Build, review and verify native iOS and iPadOS flows in SwiftUI and UIKit"
+  default_prompt: "Use $ios-quality to review this iOS flow, reproduce what blocks the user, fix the most harmful issues and report exactly what was verified."

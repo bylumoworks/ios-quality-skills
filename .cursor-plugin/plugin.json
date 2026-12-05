@@ -1,0 +1,23 @@
+{
+  "name": "ios-quality",
+  "version": "0.9.0",
+  "description": "Build, review and verify native iOS and iPadOS apps in SwiftUI and UIKit: accessibility, native design, UX states, Apple framework gotchas and Xcode verification.",
+  "author": {
+    "name": "Lumo Works"
+  },
+  "homepage": "https://github.com/bylumoworks/ios-quality-skills",
+  "repository": "https://github.com/bylumoworks/ios-quality-skills",
+  "license": "MIT",
+  "keywords": [
+    "ios",
+    "ipados",
+    "swiftui",
+    "uikit",
+    "accessibility",
+    "xcode",
+    "ios-27"
+  ],
+  "skills": [
+    "skills/ios-quality"
+  ]
+}
