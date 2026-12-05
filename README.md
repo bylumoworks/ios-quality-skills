@@ -190,6 +190,7 @@ Each folder in [`evals/`](evals/) holds a task prompt, any input files, a descri
 | --- | --- |
 | Skill content vs Xcode 27.2 / iOS 27.2 SDK | API names and availability checked against the installed SDK; unverifiable facts marked "verify" |
 | Lab | 12 unit + 14 UI tests, three consecutive clean runs on an iOS 27.2 simulator ([STATUS](docs/STATUS.md)) |
+| CI (GitHub Actions) | Skill, command, manifest and eval checks, lab unit tests and the lab build pass on the hosted macOS runner. Hosted images don't have Xcode 27 yet, so CI currently runs on the newest Xcode they offer (26.6) and the lab UI tests run locally only |
 | Evals | 5 tasks, one run each, assertions written by us — a signal, not a benchmark ([EVALS](docs/EVALS.md)) |
 | Real app | Blind comparisons on one production SwiftUI/SwiftData app; mixed early results, two later wins by small margins |
 | Claude Code | Skill used by agents throughout development; plugin install from a published repo not yet tested |

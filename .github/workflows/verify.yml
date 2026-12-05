@@ -8,7 +8,7 @@ jobs:
     # image has it, otherwise the newest Xcode available, and print which one ran.
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Select Xcode
         run: |
           XC=$(ls -d /Applications/Xcode_27*.app 2>/dev/null | sort -V | tail -1)
