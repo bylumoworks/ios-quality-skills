@@ -37,8 +37,8 @@ Run this against a screen. Every item should be checkable from the code or one p
 - [ ] All label/value/hint strings are localized.
 
 **Structure**
-- [ ] Cells or cards with several text pieces read as one element (`.combine` or `.ignore` plus a composed label).
-- [ ] Anything removed by flattening (favorite, delete, share) comes back as a named custom action.
+- [ ] Group related text without swallowing frequent or stateful controls (favorite, play, checkbox).
+- [ ] Restore hidden secondary actions once. For an intentional single stop, preserve state and a visible action path (section 3).
 - [ ] Reading order matches visual meaning. Use `accessibilitySortPriority` / `.contain` only where needed.
 - [ ] Custom tab bars have `.isTabBar`. Custom sheets/popups support the escape gesture and have a visible close button.
 - [ ] Swipe-only, long-press-only or drag-only features have an accessible alternative (an action or a button). This includes iOS 27 `reorderable()` drag reordering and `swipeActionsContainer()` rows outside `List`: add "Move Up/Down" custom actions.
