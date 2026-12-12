@@ -17,6 +17,28 @@ jobs:
             echo "::warning::Xcode 27 is not on this runner image; using $(basename "$XC")"
           fi
           sudo xcode-select -s "$XC"
-          xcodebuild -version
+          xcodebuild -version > "$RUNNER_TEMP/verify-xcode-version.txt"
+          cat "$RUNNER_TEMP/verify-xcode-version.txt"
       - name: Verify (skill, commands, manifests, evals, lab tests, build)
+        id: checks
         run: ./Checks/verify.sh
+      - name: Summarize verification evidence
+        if: ${{ always() }}
+        env:
+          CHECKS_OUTCOME: ${{ steps.checks.outcome }}
+        run: |
+          {
+            echo '### Verification evidence'
+            if [ -s "$RUNNER_TEMP/verify-xcode-version.txt" ]; then
+              printf -- '- Toolchain: '
+              paste -sd ' ' "$RUNNER_TEMP/verify-xcode-version.txt"
+            else
+              echo '- Toolchain: not recorded.'
+            fi
+            if [ "$CHECKS_OUTCOME" = success ]; then
+              echo '- Passed: skill/package and eval checks, Swift package core tests, generic iOS Simulator build, and built-product checks.'
+            else
+              printf -- '- Verification step: %s. See the job log for any completed checks.\n' "$CHECKS_OUTCOME"
+            fi
+            echo '- Simulator UI tests: not run (this job passes no simulator UDID).'
+          } >> "$GITHUB_STEP_SUMMARY"
