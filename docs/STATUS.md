@@ -1,6 +1,6 @@
 # Verification status
 
-Last verified 2026-12-05 on one Mac with Xcode 27.2 (`27B52`), iOS 27.2 Simulator runtime (`24B8117`). Everything below was run locally; nothing was run on a device, in remote CI, or in an external AI client.
+Last verified 2026-12-05 on one Mac with Xcode 27.2 (`27B52`), iOS 27.2 Simulator runtime (`24B8117`). The results below were run locally unless marked as hosted CI. No physical-device results are reported here.
 
 ## What was run
 
@@ -37,7 +37,7 @@ App, widget and UI-test targets build in Swift 6 language mode (`SWIFT_VERSION =
 - Physical iPhone/iPad: VoiceOver speech and order, Voice Control and Switch Control, Shake to undo, iPad split rotation and hardware keyboard.
 - Home Screen widget gallery and widget tap, in-place upgrade over a previously installed build, signed builds.
 - Live App Store storefront checks.
-- Remote CI: `.github/workflows/verify.yml` calls `./Checks/verify.sh`, but no GitHub Actions run is claimed.
+- **Hosted CI baseline:** [Verify run #11 (2026-12-12)](https://github.com/bylumoworks/ios-quality-skills/actions/runs/49022861676) passed for `c91d8bd` on Xcode 26.6 (`17F113`), the runner fallback. The job log confirms skill smoke install and ZIP, eval checks (37/37 routing fixtures), 12 Swift package core tests with no failures, a generic iOS Simulator build, and built-product checks. No simulator UDID was passed: no simulator UI tests ran. This is separate from the local Xcode 27.2 results above.
 - Installing or using the skill in external clients.
 
 The chapter map ([SOURCE-MAP.md](SOURCE-MAP.md)) covers the source structurally; a mapped chapter is not an implemented case. The source companion targets were inventoried only, not built or signed.
