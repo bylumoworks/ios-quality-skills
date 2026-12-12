@@ -54,7 +54,7 @@ Frameworks: `swiftdata`, `cloudkit`, `widgetkit`, `app-intents-shortcuts`, `noti
 
 **Accessibility**
 - Concise, localized `accessibilityLabel` on every meaningful element (no role word, no state); state in the value, outcome in the hint. Icon-only buttons always labelled; decorative images hidden.
-- Group composite rows into one element; re-expose secondary actions with `.accessibilityAction(named:)`. Custom value controls are adjustable.
+- Group related text. Keep frequent or stateful controls separately reachable. Restore hidden secondary actions once. Custom value controls are adjustable.
 - No gesture-only functionality.
 - Text styles, never fixed sizes, for content; wrap text and switch stacks at accessibility sizes. Re-check colors in every layout you switch to: a prominent button on a custom light tint needs a dark foreground.
 - Results of an action that happen off-screen or silently (a validation error, a timer ending, a save) must be visible where the user is looking and announced to VoiceOver.
